@@ -113,157 +113,70 @@ st.set_page_config(
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
-
 :root {
-  --ink: #17143d;
-  --muted: #66647a;
-  --pink: #f04478;
-  --purple: #7138d5;
-  --cream: #fffaf5;
+  --ink:#19163f; --muted:#66647a; --pink:#f04478; --purple:#7138d5;
+  --line:rgba(112,83,155,.13);
 }
 .stApp {
   background:
-    radial-gradient(circle at 88% 7%, rgba(255, 209, 225, .38), transparent 24rem),
-    linear-gradient(135deg, #fffaf5 0%, #fffdfb 55%, #f8f3ff 100%);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+    radial-gradient(circle at 90% 4%, rgba(255,205,225,.34), transparent 25rem),
+    radial-gradient(circle at 5% 45%, rgba(224,213,255,.25), transparent 25rem),
+    linear-gradient(135deg,#fffaf5 0%,#fffdfb 54%,#f8f4ff 100%);
+  color:var(--ink); font-family:'DM Sans',sans-serif;
 }
-.main .block-container {
-  max-width: 1380px;
-  padding: 1.7rem 3.2rem 3rem;
-}
-h1, h2, h3, p, label { font-family: 'DM Sans', sans-serif; }
-h1 {
-  color: var(--ink);
-  font-family: 'Manrope', sans-serif;
-  font-size: 2.65rem !important;
-  font-weight: 800 !important;
-  letter-spacing: -1.5px;
-}
-h2, h3 { color: var(--ink); font-weight: 750 !important; }
-p, label, .stMarkdown { color: #56546b; }
+.main .block-container {max-width:1380px;padding:1.55rem 3rem 3rem;}
+h1,h2,h3,p,label,.stMarkdown {font-family:'DM Sans',sans-serif;}
+h1,h2,h3 {color:var(--ink);font-weight:800!important;letter-spacing:-.5px;}
+h1 {font-family:'Manrope',sans-serif;font-size:2.45rem!important;}
+p,label {color:#56546b;}
 .hero-wrap {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(119, 75, 190, .10);
-  border-radius: 28px;
-  padding: 2.3rem 2.4rem;
-  margin: .3rem 0 1.4rem;
-  background: linear-gradient(115deg, rgba(255,255,255,.97), rgba(255,244,249,.95) 57%, rgba(242,235,255,.96));
-  box-shadow: 0 14px 40px rgba(69, 43, 103, .07);
+  position:relative; overflow:hidden; border:1px solid var(--line);
+  border-radius:28px; padding:2.25rem 2.4rem; margin:.25rem 0 1.3rem;
+  background:linear-gradient(112deg,rgba(255,255,255,.98),rgba(255,242,248,.96) 58%,rgba(241,235,255,.97));
+  box-shadow:0 16px 42px rgba(69,43,103,.075);
 }
-.hero-kicker {
-  color: #7a42c8;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: .78rem;
-  font-weight: 800;
-  margin-bottom: .8rem;
+.hero-kicker {color:#7a42c8;text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:800;margin-bottom:.8rem;}
+.hero-title {color:#17143d;font-family:'Manrope',sans-serif;font-size:clamp(2.25rem,4vw,3.7rem);font-weight:800;line-height:1.08;letter-spacing:-2px;max-width:780px;}
+.hero-title span {background:linear-gradient(90deg,#6734cf,#ee397a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-subtitle {color:#5f5b70;font-size:1.05rem;line-height:1.75;margin-top:1rem;max-width:760px;}
+.hero-art {float:right;margin:-.8rem 1rem 0 1.5rem;font-size:6.4rem;line-height:1.3;filter:drop-shadow(0 12px 12px rgba(103,52,207,.15));}
+.section-card,.feature-card,.result-card,.step-card {
+  background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:21px;
+  padding:1.25rem 1.35rem;box-shadow:0 9px 27px rgba(54,37,86,.045);height:100%;
 }
-.hero-title {
-  color: #17143d;
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(2.2rem, 4vw, 3.65rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -2px;
-  max-width: 780px;
-}
-.hero-title span {
-  background: linear-gradient(90deg, #6734cf, #ee397a);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.hero-subtitle {
-  color: #5f5b70;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  margin-top: 1rem;
-  max-width: 690px;
-}
-.hero-art {
-  float: right;
-  margin: -1.3rem 1rem 0 1.5rem;
-  font-size: 6.5rem;
-  line-height: 1.3;
-  filter: drop-shadow(0 12px 12px rgba(103,52,207,.15));
-}
-.section-card {
-  background: rgba(255,255,255,.86);
-  border: 1px solid rgba(112, 83, 155, .12);
-  border-radius: 22px;
-  padding: 1.35rem 1.45rem;
-  box-shadow: 0 8px 26px rgba(54, 37, 86, .045);
-  min-height: 100%;
-}
-.tool-card {
-  border-radius: 15px;
-  padding: .9rem 1rem;
-  margin: .65rem 0;
-  font-weight: 700;
-  color: #29234e;
-  border: 1px solid rgba(100, 70, 160, .06);
-}
-.tool-blue { background: linear-gradient(100deg,#e8f3ff,#f2f5ff); }
-.tool-green { background: linear-gradient(100deg,#e9fbf2,#f4fff9); }
-.tool-gold { background: linear-gradient(100deg,#fff4df,#fffaf0); }
-.tool-purple { background: linear-gradient(100deg,#f1eaff,#faf6ff); }
-.feature-card {
-  background: rgba(255,255,255,.9);
-  border: 1px solid rgba(112, 83, 155, .12);
-  border-radius: 19px;
-  padding: 1.1rem 1.15rem;
-  min-height: 150px;
-  box-shadow: 0 8px 24px rgba(54, 37, 86, .04);
-}
-.feature-card h3 { font-size: 1.05rem; margin-bottom: .45rem; }
-.feature-card p { font-size: .92rem; line-height: 1.55; margin-bottom: 0; }
-.banner-card {
-  background: linear-gradient(100deg,#f4e8ff,#ffeaf2);
-  border: 1px solid rgba(136, 78, 195, .08);
-  border-radius: 18px;
-  padding: 1.1rem 1.3rem;
-  margin-top: 1rem;
-}
-div.stButton > button {
-  background: linear-gradient(95deg, #f04478, #873bd1);
-  color: white;
-  border: 0;
-  border-radius: 999px;
-  padding: .65rem 1.45rem;
-  font-weight: 700;
-  box-shadow: 0 7px 16px rgba(190, 57, 135, .18);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-div.stButton > button:hover {
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(190, 57, 135, .23);
-}
-div[data-testid="stTextInput"] input,
-div[data-testid="stTextArea"] textarea,
-div[data-testid="stFileUploader"] section {
-  border-radius: 13px;
-  border-color: #e4dced;
-  background: rgba(255,255,255,.9);
-}
-div[role="radiogroup"] {
-  gap: .45rem;
-}
-div[role="radiogroup"] label {
-  background: rgba(255,255,255,.82);
-  border: 1px solid #eee7f5;
-  border-radius: 999px;
-  padding: .42rem .8rem;
-}
-hr { border-color: rgba(109, 87, 145, .14); }
-footer {visibility: hidden;}
-@media (max-width: 850px) {
-  .main .block-container { padding: 1rem 1rem 2rem; }
-  .hero-wrap { padding: 1.5rem; }
-  .hero-art { display: none; }
-  .hero-title { font-size: 2.25rem; }
+.section-card h2 {margin-top:0;}
+.feature-card {min-height:165px;}
+.feature-card h3 {font-size:1.06rem;margin-bottom:.45rem;}
+.feature-card p {font-size:.92rem;line-height:1.6;margin-bottom:0;}
+.tool-card {border-radius:15px;padding:.9rem 1rem;margin:.62rem 0;font-weight:700;color:#29234e;border:1px solid rgba(100,70,160,.06);}
+.tool-blue {background:linear-gradient(100deg,#e8f3ff,#f2f5ff);}
+.tool-green {background:linear-gradient(100deg,#e9fbf2,#f4fff9);}
+.tool-gold {background:linear-gradient(100deg,#fff4df,#fffaf0);}
+.tool-purple {background:linear-gradient(100deg,#f1eaff,#faf6ff);}
+.banner-card {background:linear-gradient(100deg,#f4e8ff,#ffeaf2);border:1px solid rgba(136,78,195,.08);border-radius:18px;padding:1.15rem 1.35rem;margin-top:1rem;}
+.page-hero {background:linear-gradient(110deg,#fff 0%,#fff3f8 58%,#f3edff 100%);border:1px solid var(--line);border-radius:22px;padding:1.45rem 1.6rem;margin:.4rem 0 1.25rem;box-shadow:0 8px 25px rgba(54,37,86,.04);}
+.page-eyebrow {font-size:.74rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:#8648c8;margin-bottom:.4rem;}
+.page-desc {font-size:1rem;line-height:1.65;color:#625f73;margin:.35rem 0 0;}
+.mini-stat {background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;}
+.mini-stat strong {display:block;font-size:1.35rem;color:#7138d5;}
+.mini-stat span {font-size:.82rem;color:#777187;}
+.empty-state {background:linear-gradient(110deg,#f0f6ff,#f8f2ff);border:1px solid #e5e6f8;border-radius:18px;padding:1.25rem 1.4rem;color:#514d70;line-height:1.65;}
+.tip-card {background:#fff8e9;border:1px solid #f5e7c8;border-radius:16px;padding:1rem 1.2rem;color:#6b5734;}
+div.stButton > button {background:linear-gradient(95deg,#f04478,#873bd1);color:white;border:0;border-radius:999px;padding:.65rem 1.45rem;font-weight:700;box-shadow:0 7px 16px rgba(190,57,135,.18);transition:transform .18s ease,box-shadow .18s ease;}
+div.stButton > button:hover {color:white;transform:translateY(-2px);box-shadow:0 10px 20px rgba(190,57,135,.23);}
+div[data-testid="stTextInput"] input,div[data-testid="stTextArea"] textarea,div[data-testid="stFileUploader"] section,div[data-testid="stSelectbox"] div[data-baseweb="select"] {border-radius:13px;border-color:#e4dced;background:rgba(255,255,255,.94);}
+div[role="radiogroup"] {gap:.45rem;}
+div[role="radiogroup"] label {background:rgba(255,255,255,.88);border:1px solid #eee7f5;border-radius:999px;padding:.42rem .8rem;}
+div[data-testid="stMetric"] {background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;}
+div[data-testid="stExpander"] {background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:15px;}
+.stAlert {border-radius:14px;}
+hr {border-color:rgba(109,87,145,.14);}
+footer {visibility:hidden;}
+@media(max-width:850px) {
+ .main .block-container{padding:1rem 1rem 2rem;}
+ .hero-wrap{padding:1.45rem;}
+ .hero-art{display:none;}
+ .hero-title{font-size:2.25rem;}
 }
 </style>
 """, unsafe_allow_html=True)
@@ -276,32 +189,14 @@ footer {visibility: hidden;}
 st.markdown("""
 <div class="hero-wrap">
   <div class="hero-art">🎓✨</div>
-  <div class="hero-kicker">Discover • Learn • Grow</div>
+  <div class="hero-kicker">DISCOVER • LEARN • GROW</div>
   <div class="hero-title">Your future deserves a<br><span>better beginning.</span></div>
   <div class="hero-subtitle">
     An intelligent space to discover your strengths, understand your opportunities,
-    and shape your career with confidence.
+    and shape your career with confidence — one thoughtful step at a time.
   </div>
 </div>
 """, unsafe_allow_html=True)
-
-
-# ==========================================
-# 5. WEBSITE HEADER
-# ==========================================
-
-st.markdown("# 🌷 NextChapter AI")
-
-st.markdown(
-    "### Your future deserves a better beginning."
-)
-
-st.write(
-    "An intelligent space to discover your strengths "
-    "and shape your career."
-)
-
-st.markdown("---")
 
 
 # ==========================================
@@ -334,11 +229,15 @@ if page == "Home":
     with left:
         st.markdown("""
         <div class="section-card">
-          <div class="hero-kicker">YOUR NEXT CHAPTER STARTS HERE</div>
-          <h2 style="font-size:1.8rem; margin-bottom:.45rem;">✨ Every great career starts somewhere.</h2>
-          <p style="line-height:1.65;">
+          <div class="page-eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+          <h2 style="font-size:1.85rem;margin:.1rem 0 .55rem;">✨ Every great career starts somewhere.</h2>
+          <p style="line-height:1.7;">
             Your resume tells your story. Your skills shape your future.
-            Bring them together with thoughtful, AI-powered career insights.
+            Bring them together with thoughtful career insights and practical
+            tools designed to help you take your next step with confidence.
+          </p>
+          <p style="font-size:.9rem;color:#7a42c8;font-weight:700;margin:.8rem 0 0;">
+            Explore your strengths · Find your direction · Keep growing
           </p>
         </div>
         """, unsafe_allow_html=True)
@@ -353,30 +252,35 @@ if page == "Home":
 
         st.markdown("""
         <div class="banner-card">
-          <div style="font-size:1.15rem;font-weight:800;color:#382064;">∞ &nbsp; Explore. Learn. Grow.</div>
-          <div style="color:#655477;margin-top:.25rem;">Because your next chapter is just beginning...</div>
+          <div style="font-size:1.18rem;font-weight:800;color:#382064;">∞ &nbsp; Explore. Learn. Grow.</div>
+          <div style="color:#655477;margin-top:.3rem;line-height:1.6;">
+            Progress isn't about having every answer today. It's about taking
+            one useful step, learning from it, and moving forward.
+          </div>
         </div>
         """, unsafe_allow_html=True)
 
     with right:
         st.markdown("""
         <div class="section-card">
+          <div class="page-eyebrow">YOUR PERSONAL CAREER COMPANION</div>
           <h2 style="font-size:1.65rem;margin:0 0 .8rem;">🚀 Your Career Toolkit</h2>
-          <div class="tool-card tool-blue">📄 &nbsp; Smart Resume Analyzer</div>
-          <div class="tool-card tool-green">🎯 &nbsp; Job Match Intelligence</div>
-          <div class="tool-card tool-gold">🌱 &nbsp; Skill Gap Finder</div>
-          <div class="tool-card tool-purple">🎤 &nbsp; Interview Preparation</div>
+          <div class="tool-card tool-blue">📄 &nbsp; Smart Resume Analyzer<br><small style="font-weight:500;">Understand the skills in your resume.</small></div>
+          <div class="tool-card tool-green">🎯 &nbsp; Job Match Intelligence<br><small style="font-weight:500;">Compare your strengths with role requirements.</small></div>
+          <div class="tool-card tool-gold">🌱 &nbsp; Skill Gap Finder<br><small style="font-weight:500;">See where focused learning can help.</small></div>
+          <div class="tool-card tool-purple">🎤 &nbsp; Interview Preparation<br><small style="font-weight:500;">Practise expressing your ideas with confidence.</small></div>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("## 💡 Explore Your Possibilities")
+    st.markdown("<p class='page-desc'>A few practical ways to turn career questions into clear next steps.</p>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3, gap="medium")
 
     with col1:
         st.markdown("""
         <div class="feature-card">
           <h3>📄 Resume Intelligence</h3>
-          <p>Discover your resume's strengths and identify areas to improve.</p>
+          <p>See the skills your resume communicates, recognise your strengths, and spot opportunities to make your experience clearer.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -384,7 +288,7 @@ if page == "Home":
         st.markdown("""
         <div class="feature-card">
           <h3>🎯 Career Match</h3>
-          <p>Explore how your skills align with job opportunities and requirements.</p>
+          <p>Compare your current skill set with a job description and understand where your experience aligns with the role.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -392,9 +296,18 @@ if page == "Home":
         st.markdown("""
         <div class="feature-card">
           <h3>🌱 Skill Growth</h3>
-          <p>Find skills to develop and create a clearer path toward your goals.</p>
+          <p>Turn identified skill gaps into manageable learning goals and build momentum through consistent practice.</p>
         </div>
         """, unsafe_allow_html=True)
+
+    st.markdown("")
+    st.markdown("""
+    <div class="page-hero">
+      <div class="page-eyebrow">A SIMPLE WAY FORWARD</div>
+      <h3 style="margin:.1rem 0 .4rem;">Your journey can start right here.</h3>
+      <p class="page-desc">Begin with your resume, explore a role that interests you, and use the insights to decide what to learn next. Small, intentional steps can create meaningful progress.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==========================================
@@ -403,12 +316,21 @@ if page == "Home":
 
 elif page == "Resume Analyzer":
 
-    st.title("📄 Smart Resume Analyzer")
-
-    st.write(
-        "Upload your resume and discover "
-        "your professional strengths."
-    )
+    st.markdown("""
+    <div class="page-hero">
+      <div class="page-eyebrow">STEP 01 · KNOW YOUR STRENGTHS</div>
+      <h1 style="margin:.1rem 0 .35rem;">📄 Smart Resume Analyzer</h1>
+      <p class="page-desc">Your experience has a story. Start by uncovering the skills and strengths already present in your resume.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    a, b, c = st.columns(3)
+    with a:
+        st.markdown("<div class='mini-stat'><strong>01</strong><span>Upload your PDF resume</span></div>", unsafe_allow_html=True)
+    with b:
+        st.markdown("<div class='mini-stat'><strong>02</strong><span>Extract readable content</span></div>", unsafe_allow_html=True)
+    with c:
+        st.markdown("<div class='mini-stat'><strong>03</strong><span>Explore detected skills</span></div>", unsafe_allow_html=True)
+    st.write("")
 
     uploaded_file = st.file_uploader(
         "Upload your resume (PDF)",
@@ -418,9 +340,15 @@ elif page == "Resume Analyzer":
 
     if uploaded_file is None:
 
-        st.info(
-            "🌷 Upload your PDF resume to begin your analysis."
-        )
+        st.markdown("""
+        <div class="empty-state">
+          <h3 style="margin:.1rem 0 .45rem;">🌷 Ready when you are</h3>
+          Upload a text-based PDF resume to begin. NextChapter AI will extract
+          the readable content and look for skills across technical, analytical,
+          professional, and tools-related categories.
+          <br><br><b>Helpful tip:</b> For the clearest results, use a PDF with selectable text rather than a scanned image.
+        </div>
+        """, unsafe_allow_html=True)
 
     else:
 
@@ -475,6 +403,7 @@ elif page == "Resume Analyzer":
                 st.markdown("---")
 
                 st.markdown("## 🌟 Your Skill Discovery")
+                st.markdown("<p class='page-desc'>Here are the skills identified from the text in your resume. Review them as a starting point and make sure they accurately reflect your experience.</p>", unsafe_allow_html=True)
 
                 detected_skills = extract_skills_with_ai(resume_text)
                 st.session_state["resume_skills"] = detected_skills
@@ -532,24 +461,33 @@ elif page == "Resume Analyzer":
 
 elif page == "Job Match":
 
-    st.title("🎯 Job Match Intelligence")
-
-    st.write(
-        "Discover how well your skills match a job opportunity."
-    )
+    st.markdown("""
+    <div class="page-hero">
+      <div class="page-eyebrow">STEP 02 · EXPLORE YOUR FIT</div>
+      <h1 style="margin:.1rem 0 .35rem;">🎯 Job Match Intelligence</h1>
+      <p class="page-desc">Bring your skills and an opportunity together. Compare your resume with a job description to see where you align and which skills may need more attention.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     resume_skills = st.session_state.get("resume_skills", [])
 
     if not resume_skills:
-        st.warning(
-            "Please analyze your resume first so we can compare your skills."
-        )
+        st.markdown("""
+        <div class="empty-state">
+          <h3 style="margin:.1rem 0 .45rem;">🔎 Your comparison starts with your resume</h3>
+          First visit <b>Resume Analyzer</b> and upload your PDF. Once your skills
+          have been identified, return here and paste a job description to explore
+          the overlap between your current skills and the role.
+          <br><br><b>What you'll discover:</b> matching skills, skills to develop, and an indicative match score.
+        </div>
+        """, unsafe_allow_html=True)
 
     else:
+        st.markdown("<div class='section-card'><h3>🧭 Bring an opportunity into focus</h3><p>Paste the job description below. Include the responsibilities and required qualifications for a more useful comparison.</p></div>", unsafe_allow_html=True)
         job_description = st.text_area(
             "Paste the job description here:",
-            height=180,
-            placeholder="Paste the complete job description..."
+            height=210,
+            placeholder="Paste the complete job description, including responsibilities and required skills..."
         )
 
         if st.button("✨ Analyze Job Match"):
@@ -586,11 +524,12 @@ elif page == "Job Match":
                     st.session_state["missing_skills"] = sorted(missing_skills)
 
                     match_score = (
-                        len(matched_skills) /
-                        len(required_skill_names)
-                    ) * 100
+                        (len(matched_skills) / len(required_skill_names)) * 100
+                        if required_skill_names else 0
+                    )
 
                     st.markdown("### 📊 Your Job Match Results")
+                    st.markdown("<p class='page-desc'>Use this comparison as guidance, not as a final judgement of your suitability. Job descriptions can include context and strengths that a simple skills comparison cannot capture.</p>", unsafe_allow_html=True)
 
                     st.metric(
                         "Job Match Score",
@@ -629,46 +568,71 @@ elif page == "Job Match":
 
 elif page == "Learning Roadmap":
 
-    st.title("🌱 Your Personalised Learning Roadmap")
-
-    st.write(
-        "Turn your skill gaps into a practical learning plan."
-    )
+    st.markdown("""
+    <div class="page-hero">
+      <div class="page-eyebrow">STEP 03 · TURN INSIGHT INTO ACTION</div>
+      <h1 style="margin:.1rem 0 .35rem;">🌱 Your Personalised Learning Roadmap</h1>
+      <p class="page-desc">A skill gap isn't a setback — it's a place to begin. Turn your job-match insights into focused learning goals and practical steps.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     missing_skills = st.session_state.get("missing_skills", [])
 
     if not missing_skills:
+        st.markdown("""
+        <div class="empty-state">
+          <h3 style="margin:.1rem 0 .45rem;">🪴 Your growth plan is waiting to take shape</h3>
+          To create a personalised roadmap, first analyse your resume and then
+          complete a Job Match using a role that interests you.
+          <br><br>
+          <b>Here's how it works:</b>
+          <ol>
+            <li>Discover the skills already present in your resume.</li>
+            <li>Compare them with the requirements of a job you are exploring.</li>
+            <li>Review the skills identified as development opportunities.</li>
+            <li>Build your learning plan one skill at a time.</li>
+          </ol>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.info(
-            "First, analyze your resume and complete a Job Match "
-            "to generate your personalised roadmap."
-        )
+        st.markdown("### ✨ A thoughtful approach to learning")
+        r1, r2, r3 = st.columns(3)
+        with r1:
+            st.markdown("<div class='feature-card'><h3>🎯 Focus</h3><p>Choose one priority skill instead of trying to learn everything at once.</p></div>", unsafe_allow_html=True)
+        with r2:
+            st.markdown("<div class='feature-card'><h3>🧪 Practise</h3><p>Apply what you learn through small exercises and meaningful projects.</p></div>", unsafe_allow_html=True)
+        with r3:
+            st.markdown("<div class='feature-card'><h3>📌 Reflect</h3><p>Review your progress and update your goals as your confidence grows.</p></div>", unsafe_allow_html=True)
 
     else:
+        st.markdown(f"""
+        <div class="banner-card">
+          <div style="font-size:1.2rem;font-weight:800;color:#382064;">🌟 {len(missing_skills)} learning {'opportunity' if len(missing_skills)==1 else 'opportunities'} identified</div>
+          <div style="color:#655477;margin-top:.3rem;">Use these suggestions as a starting point. Prioritise the skills most relevant to the role and your own goals.</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.success(
-            f"We found {len(missing_skills)} skills you can work on!"
-        )
-
-        st.markdown("### 📚 Skills to Learn")
+        st.markdown("### 📚 Skills to Explore")
+        st.markdown("<p class='page-desc'>Open each skill to see a simple path from understanding to practical application.</p>", unsafe_allow_html=True)
 
         for index, skill in enumerate(missing_skills, start=1):
+            with st.expander(f"🌱 {index:02d} · {skill.title()}", expanded=(index == 1)):
+                st.markdown(f"**Learning goal**  \nBuild a practical foundation in {skill.title()} and understand where it is used.")
+                st.markdown("**Suggested learning path**")
+                st.write("1. Learn the core concepts and vocabulary.")
+                st.write("2. Follow a beginner-friendly lesson or guided tutorial.")
+                st.write("3. Practise with a small, clearly defined exercise.")
+                st.write("4. Apply the skill in a mini-project and document what you learned.")
+                st.markdown("<div class='tip-card'>💡 <b>Make it stick:</b> Set a small weekly goal and keep a note of what you can now do independently.</div>", unsafe_allow_html=True)
 
-            with st.expander(f"{index}. {skill.title()}"):
-
-                st.write(f"**Learning goal:** Build a foundation in {skill.title()}.")
-
-                st.write("**Suggested learning steps:**")
-                st.write("1. Understand the basic concepts.")
-                st.write("2. Follow a beginner-friendly tutorial.")
-                st.write("3. Practise with a small project.")
-                st.write("4. Review your work and build a portfolio example.")
-
-        st.markdown("---")
-        st.info(
-            "💡 Tip: Start with one skill at a time and practise "
-            "regularly before moving to the next."
-        )
+        st.markdown("### 🗓️ A simple weekly rhythm")
+        w1, w2, w3 = st.columns(3)
+        with w1:
+            st.markdown("<div class='step-card'><h3>01 · Learn</h3><p>Spend focused time understanding one concept.</p></div>", unsafe_allow_html=True)
+        with w2:
+            st.markdown("<div class='step-card'><h3>02 · Apply</h3><p>Practise through an exercise or a small project.</p></div>", unsafe_allow_html=True)
+        with w3:
+            st.markdown("<div class='step-card'><h3>03 · Review</h3><p>Reflect on progress and decide the next small step.</p></div>", unsafe_allow_html=True)
 
 
 # ==========================================
@@ -677,11 +641,20 @@ elif page == "Learning Roadmap":
 
 elif page == "Interview Coach":
 
-    st.title("🎤 AI Interview Coach")
-
-    st.write(
-        "Build confidence and practise answering interview questions."
-    )
+    st.markdown("""
+    <div class="page-hero">
+      <div class="page-eyebrow">STEP 04 · PRACTISE WITH PURPOSE</div>
+      <h1 style="margin:.1rem 0 .35rem;">🎤 AI Interview Coach</h1>
+      <p class="page-desc">Confidence grows with preparation. Practise organising your thoughts, communicating your experience, and answering common interview questions in your own words.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    q1, q2, q3 = st.columns(3)
+    with q1:
+        st.markdown("<div class='mini-stat'><strong>Think</strong><span>Understand what the question asks</span></div>", unsafe_allow_html=True)
+    with q2:
+        st.markdown("<div class='mini-stat'><strong>Structure</strong><span>Organise your response clearly</span></div>", unsafe_allow_html=True)
+    with q3:
+        st.markdown("<div class='mini-stat'><strong>Practise</strong><span>Build clarity through repetition</span></div>", unsafe_allow_html=True)
 
     topic = st.selectbox(
         "Choose an interview area:",
@@ -717,6 +690,7 @@ elif page == "Interview Coach":
     }
 
     st.markdown("### 📝 Your Practice Question")
+    st.markdown("<p class='page-desc'>Choose an area and generate a prompt. Try answering with a clear point, a relevant example, and what you learned from the experience.</p>", unsafe_allow_html=True)
 
     if st.button("Generate Interview Question"):
 
@@ -773,31 +747,21 @@ elif page == "Interview Coach":
                     )
 
                 st.markdown("### 💡 Tips to Improve")
-
-                st.write("• Answer the question directly.")
-                st.write("• Include a relevant example.")
-                st.write("• Organise your answer into clear points.")
-                st.write("• Keep your language simple and professional.")
+                t1, t2 = st.columns(2)
+                with t1:
+                    st.markdown("<div class='feature-card'><h3>🎯 Be specific</h3><p>Answer the question directly and support your point with a relevant example.</p></div>", unsafe_allow_html=True)
+                with t2:
+                    st.markdown("<div class='feature-card'><h3>🧩 Be structured</h3><p>Explain the situation, your action, and the outcome in a clear sequence.</p></div>", unsafe_allow_html=True)
+                st.markdown("<div class='tip-card'>Remember: this feedback is a simple writing prompt, not an assessment of your interview ability. Keep practising and refine your answer over time.</div>", unsafe_allow_html=True)
 
 # ==========================================
 # 11. FOOTER
 # ==========================================
 
-st.markdown("---")
-
-st.markdown(
-    "<h2 style='text-align:center; color:#B85C45;'>✨ NextChapter AI</h2>",
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    "<h3 style='text-align:center; color:#30302E;'>Your journey. Your potential. Your future.</h3>",
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    "<p style='text-align:center; color:#B85C45; font-size:17px; font-weight:bold;'>Empowering brighter futures with AI.</p>",
-    unsafe_allow_html=True
-)
-
-st.markdown("---")
+st.markdown("""
+<div class="banner-card" style="text-align:center;margin-top:2rem;padding:1.5rem;">
+  <div style="font-size:1.5rem;font-weight:800;color:#382064;">🌷 NextChapter AI</div>
+  <div style="font-size:1rem;font-weight:700;color:#4f456c;margin-top:.35rem;">Your journey. Your potential. Your future.</div>
+  <div style="font-size:.9rem;color:#786b88;margin-top:.35rem;">Empowering brighter futures with thoughtful AI-powered career insights.</div>
+</div>
+""", unsafe_allow_html=True)
